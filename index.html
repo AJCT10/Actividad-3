@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producción Diaria</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  text-align: center;
+  padding-top: 40px;
+}
+h1{color:#1a73e8;}
+.caja{
+  background:white;
+  width:360px;
+  margin:0 auto;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 0 8px rgba(0,0,0,0.1);
+}
+button{
+  background:#1a73e8;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  cursor:pointer;
+}
+button:hover{background:#155bb5;}
+
+.deficiente {
+  color: red; font-weight: bold;
+}
+.regular {
+  color: orange; font-weight: bold;
+}
+.excelente {
+  color: green; font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Registro de Producción</h1>
+<div class="caja">
+  <p>Ingresa los datos solicitados y al final verás un resumen.</p>
+  <button onclick="registrar()">Comenzar</button>
+</div>
+
+<script>
+  let trabajador = prompt("Nombre del operario:");
+  if(!trabajador) trabajador = "Operario sin nombre";
+
+  let tipo = prompt("Tipo de producto (A, B o C):");
+  if(!tipo) tipo = "X";
+  tipo = tipo.toUpperCase();
+
+  let producto, costoUnitario;
+  switch(tipo){
+    case "A":  costoUnitario=5000; break;
+    case "B":  costoUnitario=7000; break;
+    case "C":  costoUnitario=10000; break;
+    default:  costoUnitario=0; break;
+  }
+
+  let produccion = [];
+  let seguir;
+  do{
+    let piezas = parseInt(prompt("Piezas producidas hoy:"),10);
+    if(isNaN(piezas) || piezas<0) piezas = 0;
+    produccion.push(piezas);
+    seguir = confirm("¿Agregar otro día?");
+  }while(seguir);
+
+  let total = 0;
+  for(let i=0; i<produccion.length; i++){
+    total += produccion[i];
+  }
+
+  let rendimiento, claseRend="";
+  if(total < 40){
+    rendimiento ="Deficiente";
+    claseRend ="deficiente";
+  }else if(total <= 80){
+    rendimiento ="Regular";
+    claseRend ="regular";
+  }else{
+    rendimiento ="Excelente";
+    claseRend ="excelente";
+  }
+
+  let costoTotal = total * costoUnitario;
+
+  document.write("<h2>Resumen de Producción</h2>");
+  document.write("<p><b>Operario:</b> " + trabajador + "</p>");
+  document.write("<p><b>Total de piezas:</b> " + total + "</p>");
+  document.write("<p><b>Costo unitario:</b> $" + costoUnitario + "</p>");
+  document.write("<p><b>Costo total:</b> $" + costoTotal + "</p>");
+  document.write("<p><b>Rendimiento:</b> <span class='" + claseRend + "'>" + rendimiento + "</span></p>");
+  document.write("<h3>Producción por Día</h3>");
+  for(let i=0;i<produccion.length;i++){
+    document.write("Día " + (i+1) + ": " + produccion[i] + " piezas<br>");
+  }
+</script>
+
+</body>
+</html>
